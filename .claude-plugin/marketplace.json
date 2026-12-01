@@ -1,0 +1,15 @@
+{
+  "name": "commflow",
+  "description": "The CommFlow plugin for Claude: your shared inbox, LeadFlow CRM, tasks and calendar.",
+  "owner": {
+    "name": "CommFlow",
+    "url": "https://commflow.io"
+  },
+  "plugins": [
+    {
+      "name": "commflow",
+      "source": "./",
+      "description": "Use your CommFlow workspace from Claude: inbox triage, customer briefs from LeadFlow, and your week from TaskFlow and the calendar."
+    }
+  ]
+}
