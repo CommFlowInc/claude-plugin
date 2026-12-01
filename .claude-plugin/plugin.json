@@ -1,7 +1,7 @@
 {
   "name": "commflow",
-  "version": "0.1.0",
-  "description": "Use your CommFlow workspace from Claude: triage the shared inbox, brief yourself on a customer from LeadFlow, and plan your week from TaskFlow and the calendar.",
+  "version": "0.2.0",
+  "description": "Use your CommFlow workspace from Claude: triage the shared inbox, brief yourself on a customer, plan your week, and draft follow-up replies for you to send from CommFlow.",
   "author": {
     "name": "CommFlow",
     "url": "https://commflow.io"

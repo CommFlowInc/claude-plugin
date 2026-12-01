@@ -4,13 +4,16 @@ Use your [CommFlow](https://commflow.io) workspace from Claude. Ask what's waiti
 
 The plugin bundles:
 
-- **The CommFlow connector** at `https://api.commflow.io/mcp`. It searches and reads inbox conversations, LeadFlow contacts, TaskFlow projects and tasks, and calendar events.
-- **Three skills:**
+- **The CommFlow connector** at `https://api.commflow.io/mcp`.
+  - It searches and reads inbox conversations, LeadFlow contacts, TaskFlow projects and tasks, and calendar events.
+  - When you allow changes, it can also save reply drafts, add internal and contact notes, add contacts, and create and move tasks.
+- **Four skills:**
   - `/commflow:inbox-triage` goes through unread, unassigned and assigned conversations and suggests a next step for each.
   - `/commflow:customer-brief` sums up a contact before a call or reply: stage, payments, recent conversations, open tasks.
   - `/commflow:my-week` puts overdue and upcoming tasks, calendar events and inbox conversations into one plan.
+  - `/commflow:follow-ups` finds who's waiting on you and drafts the replies in CommFlow for you to review and send.
 
-Claude can't send email from CommFlow, delete anything or export your data. Reading a conversation here doesn't mark it read.
+Claude can't send email from CommFlow, delete anything or export your data. Replies it writes are saved as drafts: you send them from the conversation in CommFlow, with **Edit and send**. Reading a conversation here doesn't mark it read.
 
 ## Install
 
@@ -43,6 +46,8 @@ CommFlow works on every plan, including the 15-day trial. Claude reaches only th
 - "What's on my plate this week?"
 - "Which LeadFlow customers haven't heard from us in a month?"
 - "Show me the conversation with ann@example.org and what we promised her."
+- "Draft replies to everyone who's been waiting more than a day."
+- "Add a task in Launch to call Maria back on Friday."
 
 ## Privacy and support
 
