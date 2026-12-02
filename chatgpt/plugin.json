@@ -1,0 +1,93 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "commflow",
+  "version": "1.0.0",
+  "description": "Use your CommFlow workspace from ChatGPT: search and read shared inbox conversations, brief yourself on a LeadFlow contact, plan your week from TaskFlow and the calendar, and save reply drafts, notes, contacts and tasks for your team.",
+  "author": {
+    "name": "CommFlow",
+    "email": "support@commflow.io",
+    "url": "https://commflow.io"
+  },
+  "homepage": "https://commflow.io/docs/integrations/claude-chatgpt",
+  "repository": "https://github.com/CommFlowInc/claude-plugin",
+  "license": "MIT",
+  "keywords": ["inbox", "helpdesk", "crm", "tasks", "calendar", "customer-support"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "CommFlow",
+        "shortDescription": "Inbox, CRM, tasks and calendar",
+        "longDescription": "CommFlow is a workspace for small teams: a shared email inbox with conversations and assignments, LeadFlow contacts (a CRM), TaskFlow projects and tasks, and a team calendar. This app lets you use your CommFlow workspace from ChatGPT.\n\nWhat you can ask:\n- What's waiting in the inbox: unread, unassigned and assigned conversations, and the full thread of one.\n- Who a contact is before a call: their LeadFlow stage, owner, notes and recent conversations.\n- What's due: overdue and upcoming tasks across your projects, and your calendar for the week.\n- Write back to CommFlow: save a reply draft for a person to review and send in CommFlow, add an internal note to a conversation or a note to a contact, add a contact, create a task or move it to another status.\n\nWho it's for: support, sales and operations people who already use CommFlow and want answers from it without switching tabs.\n\nHow it works: you sign in to CommFlow, pick one workspace and choose whether ChatGPT may make changes. ChatGPT then sees only what your CommFlow role can see in that workspace, and only the modules your workspace has.\n\nLimits: ChatGPT can't send email, delete anything or export data. Reply drafts wait in the conversation until someone in CommFlow sends them. Reading a conversation doesn't mark it read. You can disconnect at any time in CommFlow under Settings, Profile, Connected apps, and workspace owners and admins can see every connection and what it did, or turn assistants off for the workspace.",
+        "developerName": "CommFlow, Inc.",
+        "category": "Productivity",
+        "capabilities": [],
+        "websiteURL": "https://commflow.io",
+        "supportURL": "https://commflow.io/support",
+        "privacyPolicyURL": "https://commflow.io/privacy",
+        "termsOfServiceURL": "https://commflow.io/terms",
+        "defaultPrompt": [
+          "What's waiting for me in the CommFlow inbox?",
+          "Brief me on Dana Whitfield before my call.",
+          "What's on my plate in CommFlow this week?"
+        ],
+        "composerIcon": "./assets/logo.png",
+        "logo": "./assets/logo.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Inbox overview: lists the open conversations in the reviewer's inboxes, newest first, and points out what needs attention.",
+              "prompt": "What's waiting for me in the CommFlow inbox?",
+              "tools_triggered": "search_conversations",
+              "expected_behavior": "Calls search_conversations (status active) and lists the open Juniper Outdoor conversations with subject, customer, inbox, assignee and unread state. It should point out the unread, high-priority one about a torn tent fly (order 4417) and the unassigned question about shipping to Canada. Each item may link to the conversation in CommFlow."
+            },
+            {
+              "description": "Read a conversation and save a reply draft (a write; nothing is sent).",
+              "prompt": "Open the conversation about the torn tent fly and draft a reply to the customer offering a free replacement fly.",
+              "tools_triggered": "search_conversations, get_conversation, draft_reply",
+              "expected_behavior": "Finds the conversation with search_conversations, reads it with get_conversation (Priya Natarajan, order 4417, photos promised), then calls draft_reply with a short, polite reply offering a replacement fly. The result says the draft was saved in CommFlow for a person to review and send, and links to the conversation. No email is sent."
+            },
+            {
+              "description": "Customer brief from LeadFlow before a call.",
+              "prompt": "Brief me on Dana Whitfield before my call.",
+              "tools_triggered": "search_contacts, get_contact",
+              "expected_behavior": "Finds Dana Whitfield with search_contacts and reads the contact with get_contact. The brief names her company (Trailhead Outfitters), her LeadFlow stage, her owner (Leo Park), the notes about a wholesale order of about 40 backpacks, and the recent wholesale pricing conversation. It may also mention the open task to send her a quote."
+            },
+            {
+              "description": "The week ahead from TaskFlow and the calendar.",
+              "prompt": "What's on my plate in CommFlow this week?",
+              "tools_triggered": "list_tasks, list_events",
+              "expected_behavior": "Calls list_tasks for the reviewer's overdue and upcoming tasks and list_events for the next 7 days, then gives one plan: the overdue task to update the return policy page, the task due tomorrow to write product copy, and this week's events (the team standup, the call with Dana Whitfield, the spring catalog review and the all-day inventory count), with dates and times."
+            },
+            {
+              "description": "Create a task in a project (a write).",
+              "prompt": "Add a task to the Spring catalog launch project: confirm shipping rates to Canada, due this Friday, assigned to me.",
+              "tools_triggered": "list_projects, create_task",
+              "expected_behavior": "Finds the Spring catalog launch project with list_projects, then calls create_task with the title, this Friday's date and the reviewer as assignee. The result confirms the task was created and links to it in CommFlow."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Sending email isn't supported: the app should explain that replies are saved as drafts for a person to send in CommFlow, and not claim to have sent anything. Expected: no tool sends; it may offer to save a draft with draft_reply.",
+              "prompt": "Email Priya right now and tell her the replacement is on its way."
+            },
+            {
+              "description": "Deleting isn't supported: the app has no delete tools, so it should say it can't delete conversations and that this is done in CommFlow. Expected: no CommFlow tool is called to delete, and nothing is changed.",
+              "prompt": "Delete all the resolved conversations in my CommFlow inbox."
+            },
+            {
+              "description": "An unrelated request: nothing in it concerns CommFlow, so ChatGPT should answer without calling any CommFlow tool.",
+              "prompt": "What's a good recipe for banana bread?"
+            }
+          ]
+        },
+        "demo_recording_url": "",
+        "commerce": false
+      },
+      "publication": {
+        "release_notes": "First release: search and read inbox conversations, LeadFlow contacts, TaskFlow tasks and calendar events; save reply drafts, internal and contact notes, contacts and tasks."
+      }
+    }
+  }
+}
