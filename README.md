@@ -35,7 +35,7 @@ Connecting opens CommFlow in your browser:
 3. Choose whether Claude may make changes.
 4. Choose **Allow**.
 
-You can disconnect at any time. Changing your CommFlow password disconnects every assistant.
+You can disconnect at any time in CommFlow, under Settings → Profile → Connected apps. Changing your CommFlow password disconnects every assistant. Workspace owners and admins see every connection, and what each assistant did, under Settings → Integrations → AI assistants, where they can also turn assistants off.
 
 CommFlow works on every plan, including the 15-day trial. Claude reaches only the modules your plan and role include. The Inbox, for example, is part of the Professional and Business plans.
 
