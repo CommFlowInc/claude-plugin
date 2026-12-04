@@ -5,7 +5,6 @@
   "description": "Use your CommFlow workspace from ChatGPT: search and read shared inbox conversations, brief yourself on a LeadFlow contact, plan your week from TaskFlow and the calendar, and save reply drafts, notes, contacts and tasks for your team.",
   "author": {
     "name": "CommFlow",
-    "email": "support@commflow.io",
     "url": "https://commflow.io"
   },
   "homepage": "https://commflow.io/docs/integrations/claude-chatgpt",
